@@ -37,7 +37,7 @@ A completely original, high-fashion editorial digital wedding invitation website
 - **Lineage Decree (The Two Families)**:
   - Heraldic proclamation tablets honoring the groom's parents (**Mr. Shahul Hameed & Mrs. Asya Hameed**) and bride's parents (**Mr. Ashraf M K & Mrs. Hajara M K**), united by an interlocking infinity bond seal.
 - **Editorial Portrait Gallery**:
-  - High-fashion portrait cards for Groom Irfan (`cp1.png`), Bride Finu (`cp2.png`), and the Couple (`couple.png`) in gilded arch frames.
+  - High-fashion portrait cards for Bride Finu (`cp1.png`), Groom Irfan (`cp2.png`), and the Couple (`couple.png`) in gilded arch frames.
 - **Royal Calendar Tablet & Save The Date**:
   - Bespoke architectural calendar tablet for **January 2027**.
   - **Thursday, 14th January 2027** highlighted with an active gold sunburst ring.

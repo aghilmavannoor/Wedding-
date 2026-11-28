@@ -1,0 +1,2095 @@
+/* ============================================================
+   THE ROYAL WEDDING INVITATION — BESPOKE LUXURY EDITION
+   Irfan Hameed & Fathima Finu M K
+   Original High-Fashion Editorial & Islamic Architecture Styling
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. DESIGN TOKENS & ROOT VARIABLES
+   ------------------------------------------------------------ */
+:root {
+  /* Color Palette */
+  --bg-dark: #120306;
+  --bg-deep: #1E070C;
+  --bg-ivory: #FAF8F5;
+  --bg-cream: #F5EFEB;
+  --bg-parchment: #ECE4D8;
+  
+  --color-burgundy: #3E0F1A;
+  --color-burgundy-rich: #521524;
+  --color-burgundy-deep: #25060E;
+
+  --color-gold: #C5A059;
+  --color-gold-bright: #F0D38E;
+  --color-gold-light: #FFF4D1;
+  --color-gold-dark: #8F6B23;
+  --color-champagne: #EFE3CE;
+
+  --text-dark: #2A0910;
+  --text-primary: #3E0F1A;
+  --text-muted: #7E655B;
+  --text-gold: #C5A059;
+
+  --gold-gradient: linear-gradient(135deg, #FFF6D6 0%, #ECC880 32%, #C5A059 68%, #8A6520 100%);
+  --gold-foil: linear-gradient(90deg, #C5A059 0%, #FFF5D0 25%, #E5C378 50%, #C5A059 75%, #8F6B23 100%);
+  --surface-glass: rgba(255, 253, 249, 0.92);
+  --border-gold: rgba(197, 160, 89, 0.55);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-calligraphy: 'Great Vibes', cursive;
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 4px 15px rgba(37, 6, 14, 0.08);
+  --shadow-md: 0 12px 35px rgba(37, 6, 14, 0.14);
+  --shadow-lg: 0 24px 60px rgba(37, 6, 14, 0.22);
+  --shadow-gold: 0 0 25px rgba(197, 160, 89, 0.35);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+}
+
+/* ------------------------------------------------------------
+   2. GLOBAL RESET & BASE RULES
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--text-dark);
+}
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg-ivory);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Ambient Canvas */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ------------------------------------------------------------
+   3. OPENING EXPERIENCE (HANDS & 3D UNFOLDING ENVELOPE)
+   ------------------------------------------------------------ */
+.opening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(circle at center, #2A0812 0%, #120306 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s;
+}
+
+.opening-overlay.hide-opening {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-ambient-lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ambient-glow-spot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.24) 0%, transparent 68%);
+  filter: blur(25px);
+}
+
+.ambient-vignette-layer {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.88);
+}
+
+/* Stage & Physical Assembly */
+.opening-stage-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  user-select: none;
+  cursor: pointer;
+}
+
+.physical-assembly {
+  position: relative;
+  width: 330px;
+  max-width: 88vw;
+  height: 230px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* The Envelope Shell */
+.bespoke-envelope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #FAF6F0;
+  border-radius: 10px;
+  box-shadow: 
+    0 25px 65px rgba(0, 0, 0, 0.75), 
+    0 0 35px rgba(197, 160, 89, 0.25),
+    inset 0 0 15px rgba(197, 160, 89, 0.1);
+  transform-style: preserve-3d;
+  border: 1.5px solid var(--color-gold);
+  will-change: transform;
+}
+
+.env-interior-liner {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #4A1521 0%, #25060E 100%);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.arabesque-silk-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#C5A059 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+  opacity: 0.2;
+}
+
+/* THE ROYAL INVITATION CARD (Unfolding in 3D) */
+.bespoke-card-packet {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  background: #FFFDF9;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+  transform-style: preserve-3d;
+  transform: translateY(0);
+  will-change: transform, box-shadow;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Flaps of the Unfolding Card (Hinged at Top & Bottom Creases) */
+.card-flap {
+  position: absolute;
+  left: -1.5px;
+  right: -1.5px;
+  text-align: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-flap-top {
+  bottom: calc(100% - 1px);
+  height: 92px;
+  transform-origin: bottom center;
+  transform: rotateX(-178deg);
+}
+
+.card-flap-bottom {
+  top: calc(100% - 1px);
+  height: 82px;
+  transform-origin: top center;
+  transform: rotateX(178deg);
+}
+
+.flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-gold);
+}
+
+.card-flap-top .flap-face {
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px dashed rgba(197, 160, 89, 0.45);
+}
+
+.card-flap-bottom .flap-face {
+  border-radius: 0 0 8px 8px;
+  border-top: 1px dashed rgba(197, 160, 89, 0.45);
+}
+
+.flap-face-inner {
+  background: radial-gradient(circle at center, #FFFFFF 0%, #FFFDF9 70%, #F7F0E3 100%);
+  transform: rotateX(0deg);
+}
+
+.flap-face-outer {
+  background: linear-gradient(135deg, #FAF6F0 0%, #EFE5D3 100%);
+  transform: rotateX(180deg);
+}
+
+.outer-flap-crest {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-gold-dark);
+  letter-spacing: 0.16em;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.6);
+}
+
+.outer-flap-pattern {
+  color: var(--color-gold-dark);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  opacity: 0.7;
+}
+
+.bismillah-arabic-mini {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--color-gold-dark);
+  margin-bottom: 2px;
+}
+
+.monogram-crest-mini {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  letter-spacing: 0.12em;
+}
+
+.invitation-decree-sub {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Center Card Body */
+.card-body-center {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-inner-frame {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(197, 160, 89, 0.45);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+}
+
+.card-couple-names {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  line-height: 1.15;
+  margin: 2px 0;
+}
+
+.card-amp {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--color-gold);
+}
+
+.card-filigree-divider {
+  color: var(--color-gold);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  margin: 3px 0;
+}
+
+.card-date-badge {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-burgundy);
+}
+
+.card-venue-badge {
+  font-family: var(--font-sans);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.card-verse-quote {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--color-burgundy);
+}
+
+.card-verse-cite {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  color: var(--color-gold-dark);
+}
+
+/* Envelope Front Pockets */
+.env-front-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pocket-wing.pocket-left {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  background: linear-gradient(135deg, #F0E8DA 0%, #E6DEC9 100%);
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.pocket-wing.pocket-right {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+  background: linear-gradient(225deg, #F4ECE1 0%, #EAE0CD 100%);
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.pocket-wing.pocket-bottom {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  background: linear-gradient(0deg, #FAF6F0 0%, #EFE7DA 100%);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  filter: drop-shadow(0 -4px 10px rgba(62, 15, 26, 0.14));
+}
+
+.pocket-gold-filigree-trim {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold-gradient);
+}
+
+/* Envelope Top Triangular Flap */
+.env-tri-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 132px;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 6;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.22));
+  will-change: transform;
+}
+
+.flap-front-face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #F9F5EC 0%, #EDE4D4 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top: 2px solid var(--color-gold);
+}
+
+.flap-back-face {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #4A1521 0%, #25060E 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotateY(180deg) rotateZ(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-silk-liner {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#C5A059 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.25;
+}
+
+/* Golden Wax Seal */
+.golden-wax-seal {
+  position: absolute;
+  top: 114px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F0D49C 0%, #C5A059 50%, #8A6520 100%);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.35),
+    0 0 20px rgba(197, 160, 89, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 10;
+  will-change: transform;
+}
+
+.seal-inner-bevel {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(90, 60, 15, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-monogram-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #3E0F1A;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.seal-radiance-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.35) 0%, transparent 70%);
+  animation: sealHaloBreathe 2.4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes sealHaloBreathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.9; }
+}
+
+/* Realistic Hands */
+.hand-entity {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hand-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hand-left {
+  bottom: -45px;
+  left: -70px;
+  width: 240px;
+  height: 290px;
+  transform-origin: 50px 290px;
+  z-index: 8;
+}
+
+.hand-right {
+  top: -45px;
+  right: -55px;
+  width: 260px;
+  height: 310px;
+  z-index: 9;
+  transform-origin: 200px 310px;
+}
+
+/* Call to Action Prompt */
+.opening-prompt {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  transition: opacity 0.3s ease;
+}
+
+.prompt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.2px solid rgba(197, 160, 89, 0.6);
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 18px rgba(197, 160, 89, 0.3);
+  animation: promptFloat 2.2s infinite ease-in-out;
+}
+
+@keyframes promptFloat {
+  0%, 100% { transform: translateY(0); box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 18px rgba(197, 160, 89, 0.3); }
+  50% { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 28px rgba(255, 215, 0, 0.6); }
+}
+
+.prompt-sparkle {
+  font-size: 13px;
+  color: #FFD700;
+}
+
+.prompt-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.prompt-subtext {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--color-champagne);
+  opacity: 0.85;
+}
+
+/* ------------------------------------------------------------
+   4. MAIN WEBSITE EXPERIENCE (ROYAL EDITORIAL ARCHITECTURE)
+   ------------------------------------------------------------ */
+.main-website {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: var(--bg-ivory);
+}
+
+.page-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 18px 80px 18px;
+  position: relative;
+  z-index: 6;
+}
+
+/* Top Royal Banner */
+.royal-site-header {
+  padding: 24px 20px 12px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-monogram {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-burgundy);
+}
+
+.monogram-symbol {
+  font-size: 10px;
+  color: var(--color-gold);
+}
+
+.header-caption {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   SECTION 1: GRAND HERO PROCLAMATION
+   ------------------------------------------------------------ */
+.section-hero {
+  margin-top: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Islamic Mihrab Arch Frame for Hero Portrait */
+.hero-arch-frame {
+  position: relative;
+  width: 290px;
+  height: 380px;
+  border-top-left-radius: 145px;
+  border-top-right-radius: 145px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  padding: 8px;
+  background: radial-gradient(circle at top, #FFFFFF 0%, #FAF6F0 60%, #E8DFC8 100%);
+  box-shadow: 
+    0 25px 60px rgba(62, 15, 26, 0.18),
+    0 0 30px rgba(197, 160, 89, 0.28);
+  border: 1.5px solid var(--color-gold);
+}
+
+.hero-portrait-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-top-left-radius: 138px;
+  border-top-right-radius: 138px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  overflow: hidden;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.02);
+  transition: transform 10s ease;
+}
+
+.portrait-soft-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -40px 60px rgba(37, 6, 14, 0.55);
+}
+
+.portrait-halo-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, transparent 40%, rgba(197, 160, 89, 0.15) 100%);
+  pointer-events: none;
+}
+
+/* Imperial Monogram Badge Overlapping Portrait Base */
+.hero-imperial-monogram {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  border: 1.5px solid var(--color-gold);
+  box-shadow: 0 8px 22px rgba(62, 15, 26, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.monogram-core {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-burgundy);
+}
+
+.mono-knot {
+  font-size: 9px;
+  color: var(--color-gold);
+}
+
+/* Typography Proclamation */
+.hero-proclamation {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.royal-decree-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--color-burgundy);
+  background: rgba(197, 160, 89, 0.12);
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.tag-gem {
+  color: var(--color-gold);
+  font-size: 8px;
+}
+
+/* Couple Names with Gold Foil Sweep */
+.proclamation-names-box {
+  margin: 16px 0 6px 0;
+  cursor: pointer;
+}
+
+.groom-royal-name, .bride-royal-name {
+  font-family: var(--font-title);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.gold-foil-text {
+  background: var(--gold-foil);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldFoilSweep 6s linear infinite;
+}
+
+@keyframes goldFoilSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.royal-conjunction-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.conjunction-bar {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-gradient);
+}
+
+.conjunction-symbol {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--color-gold-dark);
+}
+
+.tappable-subhint {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Event Summary Tablet */
+.event-summary-tablet {
+  margin-top: 20px;
+  background: #FFFDF9;
+  border: 1.2px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.summary-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.summary-icon {
+  font-size: 15px;
+}
+
+.summary-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-burgundy);
+}
+
+.primary-venue .summary-text {
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+/* Primary Hero CTAs */
+.hero-cta-group {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-royal-primary, .btn-royal-secondary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-royal-primary {
+  background: var(--color-burgundy);
+  color: #FFFDF9;
+  border: 1.2px solid var(--color-gold);
+  box-shadow: 0 6px 20px rgba(62, 15, 26, 0.25);
+}
+
+.btn-royal-primary:hover {
+  background: #521524;
+  box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+}
+
+.btn-royal-secondary {
+  background: #FFFDF9;
+  color: var(--color-burgundy);
+  border: 1.2px solid var(--color-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-royal-secondary:hover {
+  background: #FAF6F0;
+  border-color: var(--color-burgundy);
+}
+
+/* ------------------------------------------------------------
+   SECTION 2: SACRED COVENANT & QURANIC BLESSING
+   ------------------------------------------------------------ */
+.section-sacred-covenant {
+  margin-top: 55px;
+}
+
+.sacred-parchment-tablet {
+  position: relative;
+  background: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #FAF7F2 70%, #F3EBDF 100%);
+  border: 1.5px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: 30px 16px 36px 16px;
+  box-shadow: var(--shadow-md), 0 0 35px rgba(197, 160, 89, 0.15);
+  text-align: center;
+}
+
+.parchment-inner-border {
+  border: 1px dashed rgba(197, 160, 89, 0.5);
+  border-radius: 12px;
+  padding: 24px 14px;
+}
+
+.cartouche {
+  position: absolute;
+  font-size: 20px;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.cartouche-tl { top: 12px; left: 12px; }
+.cartouche-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.cartouche-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.cartouche-br { bottom: 12px; right: 12px; transform: scale(-1); }
+
+/* Bismillah Frame */
+.bismillah-halo-frame {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.bismillah-radiant-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 60px;
+  background: radial-gradient(ellipse, rgba(197, 160, 89, 0.28) 0%, transparent 70%);
+  filter: blur(12px);
+}
+
+.bismi-artwork-img {
+  position: relative;
+  width: 210px;
+  max-width: 85%;
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgba(197, 160, 89, 0.35));
+}
+
+.bismillah-translation-text {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* Manuscript Quranic Verse Box */
+.quranic-manuscript-box {
+  background: rgba(197, 160, 89, 0.08);
+  border-left: 2px solid var(--color-gold);
+  border-right: 2px solid var(--color-gold);
+  padding: 16px 12px;
+  margin: 14px 0 18px 0;
+  border-radius: var(--radius-sm);
+}
+
+.manuscript-filigree-top {
+  font-size: 10px;
+  color: var(--color-gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 6px;
+}
+
+.quranic-verse-arabic {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--color-burgundy);
+  line-height: 1.8;
+  direction: rtl;
+  margin-bottom: 6px;
+}
+
+.quranic-verse-english {
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-burgundy);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.quranic-surah-tag {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-dark);
+}
+
+/* Sacred Marriage Dua */
+.marriage-dua-container {
+  margin-top: 14px;
+}
+
+.marriage-dua-prose {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--text-primary);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.aameen-seal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-burgundy);
+  color: #FFFDF9;
+  border: 1px solid var(--color-gold);
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 12px rgba(62, 15, 26, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aameen-seal-badge:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.4);
+}
+
+.aameen-word {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.aameen-sparkle {
+  color: var(--color-gold-bright);
+  font-size: 10px;
+}
+
+/* ------------------------------------------------------------
+   SECTION 3: THE TWO FAMILIES & LINEAGE HERALDRY
+   ------------------------------------------------------------ */
+.section-lineage {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.section-title-wrapper {
+  margin-bottom: 24px;
+}
+
+.sub-lead-tag {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--color-gold-dark);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.section-imperial-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  letter-spacing: 0.04em;
+}
+
+.title-filigree-bar {
+  color: var(--color-gold);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  margin: 4px 0 8px 0;
+}
+
+.family-invitation-message {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Lineage Tablets Grid */
+.lineage-tablets-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.lineage-tablet {
+  background: #FFFDF9;
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.tablet-heraldic-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.heraldic-icon {
+  font-size: 15px;
+}
+
+.role-designation {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-dark);
+}
+
+.person-name {
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+}
+
+.heraldic-separator {
+  width: 45px;
+  height: 1.5px;
+  background: var(--gold-gradient);
+  margin: 8px auto 10px auto;
+}
+
+.parents-lineage-block {
+  font-family: var(--font-serif);
+}
+
+.lineage-label {
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.parent-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  display: inline;
+}
+
+.parents-amp {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--color-gold);
+  margin: 0 4px;
+}
+
+/* Interlocking Infinity Bond Seal */
+.lineage-central-bond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -4px 0;
+}
+
+.bond-ring-left, .bond-ring-right {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  opacity: 0.7;
+}
+
+.bond-center-jewel {
+  font-size: 20px;
+  filter: drop-shadow(0 2px 6px rgba(197, 160, 89, 0.4));
+}
+
+/* ------------------------------------------------------------
+   SECTION 4: EDITORIAL PORTRAIT GALLERY
+   ------------------------------------------------------------ */
+.section-gallery {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.editorial-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+  align-items: center;
+}
+
+.gallery-card {
+  background: #FFFDF9;
+  border: 1.2px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md), 0 0 25px rgba(197, 160, 89, 0.25);
+}
+
+.gallery-arch-frame {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  border-radius: 60px 60px 8px 8px;
+  overflow: hidden;
+}
+
+.gallery-arch-frame.grand-frame {
+  height: 220px;
+  border-radius: 90px 90px 10px 10px;
+  border: 1.5px solid var(--color-gold);
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s ease;
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.06);
+}
+
+.portrait-medallion-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(37, 6, 14, 0.85);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-bright);
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.gallery-caption {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.cap-role {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-gold-dark);
+  display: block;
+}
+
+.cap-name {
+  font-family: var(--font-title);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------------------
+   SECTION 6: ROYAL CALENDAR TABLET & SAVE THE DATE
+   ------------------------------------------------------------ */
+.section-calendar {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.calendar-monument-tablet {
+  background: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #FAF6F0 75%, #F4ECE0 100%);
+  border: 1.5px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-md), 0 0 30px rgba(197, 160, 89, 0.18);
+}
+
+.tablet-gold-border {
+  border: 1px dashed rgba(197, 160, 89, 0.45);
+  border-radius: var(--radius-md);
+  padding: 18px 12px;
+}
+
+.cal-monument-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.cal-islamic-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-month-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-burgundy);
+}
+
+.cal-star-glyph {
+  color: var(--color-gold);
+  font-size: 10px;
+}
+
+.cal-season-label {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-dark);
+}
+
+/* Days Matrix */
+.cal-weekdays-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.cal-weekdays-row span {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.cal-days-matrix {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.cal-day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  border-radius: var(--radius-sm);
+}
+
+.cal-day-cell.muted {
+  color: rgba(62, 15, 26, 0.4);
+}
+
+/* Highlighted Wedding Day */
+.cal-day-cell.active-wedding-day {
+  position: relative;
+  background: var(--color-burgundy);
+  color: #FFFDF9;
+  box-shadow: 0 4px 15px rgba(62, 15, 26, 0.35), 0 0 15px rgba(197, 160, 89, 0.5);
+  border: 1.2px solid var(--color-gold);
+}
+
+.active-day-digit {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-gold-bright);
+}
+
+.active-nikah-badge {
+  font-family: var(--font-sans);
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
+}
+
+.cal-event-clarification {
+  margin: 16px 0 14px 0;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.clarification-dot {
+  color: var(--color-gold);
+  font-size: 8px;
+}
+
+/* Calendar Actions */
+.cal-actions-cluster {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cal-monument {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cal-monument.primary-cal {
+  background: var(--color-burgundy);
+  color: #FFFDF9;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 4px 14px rgba(62, 15, 26, 0.2);
+}
+
+.btn-cal-monument.primary-cal:hover {
+  background: #521524;
+}
+
+.btn-cal-monument.secondary-cal {
+  background: #FFFDF9;
+  color: var(--color-burgundy);
+  border: 1px solid var(--color-gold);
+}
+
+.btn-cal-monument.secondary-cal:hover {
+  background: #FAF6F0;
+}
+
+/* ------------------------------------------------------------
+   SECTION 7: THE SACRED CHRONOMETER (COUNTDOWN TO NIKAH)
+   ------------------------------------------------------------ */
+.section-countdown {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.chronometer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.chronometer-dial {
+  position: relative;
+  width: 72px;
+  height: 85px;
+  background: #FFFDF9;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.dial-inner-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial-digit {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  line-height: 1.1;
+}
+
+.dial-label {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-gold-dark);
+  margin-top: 4px;
+}
+
+.dial-colon {
+  font-size: 11px;
+  color: var(--color-gold);
+}
+
+.chronometer-target-status {
+  margin-top: 18px;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-beacon {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 10px #10B981;
+  animation: pulseBeacon 1.8s infinite;
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ------------------------------------------------------------
+   SECTION 8: VENUE LOCATION & NAVIGATION PASS
+   ------------------------------------------------------------ */
+.section-venue {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.venue-imperial-pass {
+  background: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #FAF6F0 75%, #F4ECE0 100%);
+  border: 1.5px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-md), 0 0 30px rgba(197, 160, 89, 0.16);
+  text-align: left;
+}
+
+.pass-gold-border {
+  border: 1px dashed rgba(197, 160, 89, 0.45);
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+}
+
+.pass-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.pass-crest-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-burgundy);
+  border: 1.5px solid var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(62, 15, 26, 0.25);
+  flex-shrink: 0;
+}
+
+.pass-micro-tag {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-gold-dark);
+  display: block;
+}
+
+.pass-venue-name {
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  line-height: 1.2;
+}
+
+.pass-venue-locality {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Specifications Matrix */
+.venue-specs-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.spec-cell {
+  background: #FFFDF9;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.spec-cell.highlight-cell {
+  background: rgba(197, 160, 89, 0.1);
+  border-color: var(--color-gold);
+}
+
+.spec-tag {
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-gold-dark);
+  display: block;
+}
+
+.spec-value {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-burgundy);
+}
+
+.spec-value.gold-accent {
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+/* Navigation Action Buttons */
+.pass-actions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-directions-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-burgundy);
+  color: #FFFDF9;
+  border: 1.2px solid var(--color-gold);
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(62, 15, 26, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-directions-google:hover {
+  background: #521524;
+  box-shadow: 0 8px 24px rgba(197, 160, 89, 0.4);
+}
+
+.secondary-actions-stack {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-venue-action-outline {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #FFFDF9;
+  border: 1px solid var(--border-gold);
+  color: var(--color-burgundy);
+  padding: 10px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-venue-action-outline:hover {
+  background: #FAF6F0;
+  border-color: var(--color-burgundy);
+}
+
+/* ------------------------------------------------------------
+   SECTION 9: FAMILY BLESSINGS & PROCLAMATION OF GRATITUDE
+   ------------------------------------------------------------ */
+.section-gratitude {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.gratitude-parchment-tablet {
+  background: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #FAF6F0 75%, #F4ECE0 100%);
+  border: 1.5px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  box-shadow: var(--shadow-md);
+}
+
+.gratitude-crest-assembly {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  background: #FFFDF9;
+  box-shadow: 0 6px 16px rgba(197, 160, 89, 0.3);
+  margin-bottom: 14px;
+}
+
+.crest-monogram-letters {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.c-symbol {
+  font-size: 10px;
+  color: var(--color-gold);
+}
+
+.gratitude-benediction {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-burgundy);
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.gratitude-divider {
+  color: var(--color-gold);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  margin: 12px 0;
+}
+
+.gratitude-family-names {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.gratitude-family-names strong {
+  color: var(--color-burgundy);
+  font-size: 16px;
+}
+
+.gratitude-botanical-finial {
+  color: var(--color-gold);
+  font-size: 16px;
+  letter-spacing: 0.3em;
+  margin-top: 10px;
+}
+
+/* App Colophon */
+.app-colophon {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(197, 160, 89, 0.25);
+  text-align: center;
+}
+
+.colophon-blessing {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.colophon-edition {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  margin-top: 4px;
+}
+
+/* ------------------------------------------------------------
+   5. FLOATING CONTROLLERS (AUDIO & WHATSAPP)
+   ------------------------------------------------------------ */
+.floating-music-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 20px;
+  z-index: 900;
+}
+
+.music-toggle-btn {
+  background: rgba(37, 6, 14, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.2px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.music-toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+.vinyl-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #222 20%, #111 60%, #000 100%);
+  border: 1.5px solid var(--color-gold);
+  position: relative;
+}
+
+.vinyl-center-jewel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.music-toggle-btn.playing .vinyl-disc {
+  animation: spinVinyl 3.5s linear infinite;
+}
+
+@keyframes spinVinyl {
+  100% { transform: rotate(360deg); }
+}
+
+.equalizer-spectrum {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 16px;
+}
+
+.eq-bar {
+  width: 3px;
+  background: var(--color-gold);
+  border-radius: 1px;
+  height: 4px;
+  transition: height 0.2s ease;
+}
+
+.music-toggle-btn.playing .eq-bar.bar-1 { animation: eqJump 0.8s ease-in-out infinite alternate; }
+.music-toggle-btn.playing .eq-bar.bar-2 { animation: eqJump 0.6s ease-in-out infinite alternate 0.2s; }
+.music-toggle-btn.playing .eq-bar.bar-3 { animation: eqJump 0.9s ease-in-out infinite alternate 0.4s; }
+.music-toggle-btn.playing .eq-bar.bar-4 { animation: eqJump 0.7s ease-in-out infinite alternate 0.1s; }
+
+@keyframes eqJump {
+  0% { height: 3px; }
+  100% { height: 16px; }
+}
+
+/* Floating WhatsApp Button */
+.floating-share-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 900;
+}
+
+.share-float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #25D366;
+  border: 1.5px solid #FFFFFF;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.share-float-btn:hover {
+  transform: scale(1.08);
+}
+
+.share-svg-icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* Toast Notification */
+.toast-notification {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  background: rgba(37, 6, 14, 0.95);
+  color: #FFFDF9;
+  border: 1px solid var(--color-gold);
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  z-index: 1010;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast-notification.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ------------------------------------------------------------
+   6. SCROLL REVEAL ANIMATIONS
+   ------------------------------------------------------------ */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal.delay-1 { transition-delay: 0.15s; }
+.scroll-reveal.delay-2 { transition-delay: 0.25s; }
+.scroll-reveal.delay-3 { transition-delay: 0.35s; }
+.scroll-reveal.delay-4 { transition-delay: 0.45s; }
+
+/* ------------------------------------------------------------
+   7. RESPONSIVE MEDIA QUERIES
+   ------------------------------------------------------------ */
+@media (max-width: 480px) {
+  .physical-assembly {
+    transform: scale(0.88);
+    transform-origin: center center;
+  }
+  .groom-royal-name, .bride-royal-name {
+    font-size: 28px;
+  }
+  .hero-arch-frame {
+    width: 260px;
+    height: 340px;
+  }
+  .chronometer-dial {
+    width: 62px;
+    height: 76px;
+  }
+  .dial-digit {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .physical-assembly {
+    transform: scale(0.76);
+    transform-origin: center center;
+  }
+  .groom-royal-name, .bride-royal-name {
+    font-size: 25px;
+  }
+  .chronometer-dial {
+    width: 55px;
+    height: 70px;
+  }
+  .dial-digit {
+    font-size: 19px;
+  }
+  .btn-royal-primary, .btn-royal-secondary {
+    font-size: 9.5px;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- Primary Meta Tags -->
+  <title>The Wedding Celebration of Irfan Hameed &amp; Fathima Finu M K</title>
+  <meta name="title" content="The Wedding Celebration of Irfan Hameed &amp; Fathima Finu M K">
+  <meta name="description" content="In the name of Allah, we cordially invite you to celebrate the Nikah of Irfan Hameed and Fathima Finu M K on Thursday, January 14, 2027.">
+  <meta name="theme-color" content="#3E0F1A">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Wedding Celebration of Irfan Hameed &amp; Fathima Finu M K">
+  <meta property="og:description" content="Together with our families, we request the honor of your graceful presence and prayers. January 14, 2027 • Meruzila Convention Center, Elettil.">
+  <meta property="og:image" content="assets/a1.png">
+
+  <!-- Google Fonts: Luxury Calligraphy, Classic Imperial Serifs & Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+  <!-- GSAP 3 & ScrollTrigger for Cinematic Hand Animation & Scroll Physics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Golden Starlight & Rose Petals Canvas -->
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+
+  <!-- Background Music Element -->
+  <audio id="bgMusic" loop src="assets/music1.mp3" preload="auto" playsinline></audio>
+
+  <!-- ============================================================ -->
+  <!-- 1. CINEMATIC INVITATION-OPENING EXPERIENCE (HANDS & ENVELOPE) -->
+  <!-- ============================================================ -->
+  <div id="openingOverlay" class="opening-overlay">
+    
+    <!-- Ambient Studio Lighting & Velvet Vignette -->
+    <div class="opening-ambient-lighting">
+      <div class="ambient-glow-spot"></div>
+      <div class="ambient-vignette-layer"></div>
+    </div>
+
+    <!-- Center Stage Container -->
+    <div class="opening-stage-container" id="openingStage">
+      
+      <!-- Envelope & Realistic Hands Physical Assembly -->
+      <div class="physical-assembly" id="physicalAssembly">
+
+        <!-- The Physical Envelope Container -->
+        <div class="bespoke-envelope" id="bespokeEnvelope">
+          
+          <!-- Envelope Interior Lining (Royal Burgundy with Gold Arabesque) -->
+          <div class="env-interior-liner">
+            <div class="arabesque-silk-pattern"></div>
+          </div>
+
+          <!-- THE ROYAL INVITATION CARD (Sliding & Unfolding in 3D) -->
+          <div class="bespoke-card-packet" id="bespokeCardPacket">
+            
+            <!-- Top Unfolding Flap of Card -->
+            <div class="card-flap card-flap-top" id="cardFlapTop">
+              <div class="flap-face flap-face-inner">
+                <div class="bismillah-arabic-mini">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <div class="monogram-crest-mini">
+                  <span class="monogram-text">I ❖ F</span>
+                </div>
+                <p class="invitation-decree-sub">THE SACRED NIKAH OF</p>
+              </div>
+              <div class="flap-face flap-face-outer">
+                <div class="outer-flap-crest">I ❖ F</div>
+              </div>
+            </div>
+
+            <!-- Central Main Body of Card -->
+            <div class="card-body-center">
+              <div class="card-inner-frame">
+                <h2 class="card-couple-names gold-shimmer-text">Irfan Hameed<br><span class="card-amp">&amp;</span><br>Fathima Finu M K</h2>
+                <div class="card-filigree-divider">✦ ❖ ✦</div>
+                <p class="card-date-badge">THURSDAY, 14 JANUARY 2027 • 11:00 AM</p>
+                <p class="card-venue-badge">MERUZILA CONVENTION CENTER, ELETTIL</p>
+              </div>
+            </div>
+
+            <!-- Bottom Unfolding Flap of Card -->
+            <div class="card-flap card-flap-bottom" id="cardFlapBottom">
+              <div class="flap-face flap-face-inner">
+                <p class="card-verse-quote">“And He has put love and mercy between your hearts.”</p>
+                <p class="card-verse-cite">— Surah Ar-Rum (30:21) —</p>
+              </div>
+              <div class="flap-face flap-face-outer">
+                <div class="outer-flap-pattern">✦ ❖ ✦</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Envelope Front Pocket (Lower & Side Folds) -->
+          <div class="env-front-pocket">
+            <div class="pocket-wing pocket-left"></div>
+            <div class="pocket-wing pocket-right"></div>
+            <div class="pocket-wing pocket-bottom">
+              <div class="pocket-gold-filigree-trim"></div>
+            </div>
+          </div>
+
+          <!-- Envelope Top Triangular Flap -->
+          <div class="env-tri-flap" id="envTriFlap">
+            <div class="flap-front-face">
+              <!-- Golden Monogram Wax Seal -->
+              <div class="golden-wax-seal" id="goldenWaxSeal" title="Tap to unseal invitation">
+                <div class="seal-inner-bevel">
+                  <div class="seal-monogram-text">I&amp;F</div>
+                </div>
+                <div class="seal-radiance-ring"></div>
+              </div>
+            </div>
+            <div class="flap-back-face">
+              <div class="flap-silk-liner"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Realistic Left Hand SVG (Supporting bottom-left corner of envelope) -->
+        <div class="hand-entity hand-left" id="handLeft">
+          <svg viewBox="0 0 280 340" class="hand-svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="skinGradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDEDE3"/>
+                <stop offset="35%" stop-color="#EBC4AD"/>
+                <stop offset="70%" stop-color="#D7A488"/>
+                <stop offset="100%" stop-color="#BD8669"/>
+              </linearGradient>
+              <linearGradient id="goldJewelry" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF8E7"/>
+                <stop offset="30%" stop-color="#ECC880"/>
+                <stop offset="65%" stop-color="#C5A059"/>
+                <stop offset="100%" stop-color="#87621B"/>
+              </linearGradient>
+              <linearGradient id="sleeveFabric" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4E1220"/>
+                <stop offset="50%" stop-color="#360B15"/>
+                <stop offset="100%" stop-color="#20050B"/>
+              </linearGradient>
+              <filter id="handShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="-4" dy="8" stdDeviation="6" flood-color="rgba(25, 4, 8, 0.4)"/>
+              </filter>
+            </defs>
+
+            <!-- Embroidered Royal Sleeve Cuff -->
+            <g class="hand-sleeve">
+              <path d="M-20,360 L140,240 L160,265 L-10,380 Z" fill="url(#sleeveFabric)"/>
+              <path d="M125,230 L165,268" stroke="url(#goldJewelry)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M118,223 L158,261" stroke="url(#goldJewelry)" stroke-width="2" stroke-dasharray="3,3"/>
+            </g>
+
+            <!-- Bridal Gold Bangle on Wrist -->
+            <g class="hand-jewelry">
+              <ellipse cx="148" cy="245" rx="16" ry="24" transform="rotate(-38 148 245)" fill="none" stroke="url(#goldJewelry)" stroke-width="5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.3))"/>
+              <circle cx="156" cy="232" r="3.5" fill="#FFFFFF" filter="drop-shadow(0 0 4px #FFD700)"/>
+            </g>
+
+            <!-- Anatomical Hand Body, Palm & Thumb -->
+            <g class="hand-body" filter="url(#handShadow)">
+              <path d="M135,235 C150,210 165,185 180,170 C195,155 210,150 225,160 C238,170 240,195 230,220 C220,245 195,275 160,285 Z" fill="url(#skinGradLeft)"/>
+              <!-- Supporting Under-Fingers behind Envelope -->
+              <path d="M195,165 C205,150 220,152 230,165 C240,178 235,195 225,205" fill="none" stroke="#B87B5E" stroke-width="12" stroke-linecap="round"/>
+              <path d="M185,180 C195,165 210,168 220,180 C230,192 225,208 215,218" fill="none" stroke="#B87B5E" stroke-width="12" stroke-linecap="round"/>
+              <!-- Thumb Resting on Front Corner -->
+              <g class="hand-thumb">
+                <path d="M170,215 C185,195 205,178 228,172 C242,168 255,178 250,192 C245,205 228,218 208,232 C190,245 178,248 168,238 Z" fill="url(#skinGradLeft)"/>
+                <ellipse cx="242" cy="180" rx="6" ry="8" transform="rotate(35 242 180)" fill="#FCE9DE" opacity="0.85"/>
+                <ellipse cx="241" cy="179" rx="3" ry="5" transform="rotate(35 241 179)" fill="#FFFFFF" opacity="0.6"/>
+                <path d="M195,218 Q202,226 212,228" stroke="#A86B4E" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Realistic Right Hand SVG (Opening the flap & extracting card) -->
+        <div class="hand-entity hand-right" id="handRight">
+          <svg viewBox="0 0 320 380" class="hand-svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="skinGradRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FDEDE3"/>
+                <stop offset="35%" stop-color="#EBC4AD"/>
+                <stop offset="70%" stop-color="#D7A488"/>
+                <stop offset="100%" stop-color="#BD8669"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sleeve Cuff -->
+            <g class="hand-sleeve">
+              <path d="M340,360 L180,240 L160,265 L330,380 Z" fill="url(#sleeveFabric)"/>
+              <path d="M195,230 L155,268" stroke="url(#goldJewelry)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M202,223 L162,261" stroke="url(#goldJewelry)" stroke-width="2" stroke-dasharray="3,3"/>
+            </g>
+
+            <!-- Gold Wrist Bracelet & Ring -->
+            <g class="hand-jewelry">
+              <ellipse cx="172" cy="245" rx="16" ry="24" transform="rotate(38 172 245)" fill="none" stroke="url(#goldJewelry)" stroke-width="5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.3))"/>
+              <circle cx="164" cy="232" r="3.5" fill="#FFFFFF" filter="drop-shadow(0 0 4px #FFD700)"/>
+              <ellipse cx="112" cy="132" rx="4" ry="7" transform="rotate(-25 112 132)" fill="url(#goldJewelry)"/>
+            </g>
+
+            <!-- Anatomical Hand Body, Fingers & Thumb -->
+            <g class="hand-body" filter="url(#handShadow)">
+              <path d="M185,235 C170,210 155,185 140,170 C125,155 105,155 90,170 C78,185 85,210 100,235 C120,265 145,280 180,285 Z" fill="url(#skinGradRight)"/>
+              <!-- Index Finger Pointing to Seal -->
+              <g class="finger-index">
+                <path d="M128,160 C115,138 98,118 78,102 C66,92 50,104 56,118 C65,138 88,165 110,185 Z" fill="url(#skinGradRight)"/>
+                <ellipse cx="64" cy="108" rx="5" ry="7" transform="rotate(-48 64 108)" fill="#FCE9DE" opacity="0.85"/>
+                <ellipse cx="63" cy="107" rx="2.5" ry="4" transform="rotate(-48 63 107)" fill="#FFFFFF" opacity="0.6"/>
+                <path d="M92,136 Q98,142 106,140" stroke="#A86B4E" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+              </g>
+              <!-- Middle Finger -->
+              <g class="finger-middle">
+                <path d="M115,175 C102,150 82,130 65,115 C52,104 38,116 45,130 C55,152 78,182 100,202 Z" fill="url(#skinGradRight)"/>
+                <ellipse cx="50" cy="120" rx="5" ry="7" transform="rotate(-42 50 120)" fill="#FCE9DE" opacity="0.85"/>
+              </g>
+              <!-- Thumb -->
+              <g class="hand-thumb-right">
+                <path d="M150,215 C132,192 110,175 88,168 C74,164 62,176 68,190 C75,205 95,218 118,232 C135,244 148,246 156,236 Z" fill="url(#skinGradRight)"/>
+                <ellipse cx="76" cy="176" rx="6" ry="8" transform="rotate(-35 76 176)" fill="#FCE9DE" opacity="0.85"/>
+                <ellipse cx="75" cy="175" rx="3" ry="5" transform="rotate(-35 75 175)" fill="#FFFFFF" opacity="0.6"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+      </div> <!-- End physical-assembly -->
+
+      <!-- Interactive Call to Action Prompt -->
+      <div class="opening-prompt" id="openingPrompt">
+        <div class="prompt-pill">
+          <span class="prompt-sparkle">✦</span>
+          <span class="prompt-text">Tap Envelope to Open</span>
+          <span class="prompt-sparkle">✦</span>
+        </div>
+        <p class="prompt-subtext">Witness the unsealing of our royal invitation</p>
+      </div>
+
+    </div> <!-- End opening-stage-container -->
+
+  </div> <!-- End openingOverlay -->
+
+
+  <!-- ============================================================ -->
+  <!-- 2. MAIN WEBSITE EXPERIENCE (ORIGINAL LUXURY EDITORIAL DESIGN) -->
+  <!-- ============================================================ -->
+  <div id="mainWebsite" class="main-website">
+    
+    <!-- Top Royal Banner & Monogram Header -->
+    <header class="royal-site-header">
+      <div class="header-inner">
+        <div class="header-monogram">
+          <span class="monogram-letter">I</span>
+          <span class="monogram-symbol">❖</span>
+          <span class="monogram-letter">F</span>
+        </div>
+        <div class="header-caption">THE WEDDING CELEBRATION</div>
+      </div>
+    </header>
+
+    <main class="page-container">
+
+      <!-- ======================================================== -->
+      <!-- SECTION 1: GRAND HERO PROCLAMATION (ISLAMIC ARCH APEX)    -->
+      <!-- ======================================================== -->
+      <section class="section-hero">
+        
+        <!-- Grand Islamic Mihrab Arch Frame -->
+        <div class="hero-arch-frame">
+          <div class="arch-gold-trim"></div>
+          
+          <div class="hero-portrait-stage">
+            <img src="assets/couple.png" alt="Irfan Hameed &amp; Fathima Finu M K" class="hero-portrait-img" id="heroPortraitImg">
+            <div class="portrait-soft-vignette"></div>
+            <div class="portrait-halo-light"></div>
+          </div>
+
+          <!-- Imperial Monogram Medallion -->
+          <div class="hero-imperial-monogram">
+            <div class="monogram-sunburst-ring"></div>
+            <div class="monogram-core">
+              <span class="mono-groom">I</span>
+              <span class="mono-knot">❖</span>
+              <span class="mono-bride">F</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grand Typography Proclamation -->
+        <div class="hero-proclamation">
+          <div class="royal-decree-tag scroll-reveal">
+            <span class="tag-gem">✦</span>
+            <span>IN THE NAME OF ALLAH • THE NIKAH SOLEMNIZATION</span>
+            <span class="tag-gem">✦</span>
+          </div>
+
+          <!-- Couple Names with Gold Foil Sweep (Tappable for Celebration!) -->
+          <div class="proclamation-names-box scroll-reveal delay-1" id="proclamationNamesBox" title="Tap for celebration confetti!">
+            <h1 class="groom-royal-name gold-foil-text">Irfan Hameed</h1>
+            <div class="royal-conjunction-line">
+              <span class="conjunction-bar"></span>
+              <span class="conjunction-symbol">WITH</span>
+              <span class="conjunction-bar"></span>
+            </div>
+            <h1 class="bride-royal-name gold-foil-text">Fathima Finu M K</h1>
+          </div>
+
+          <div class="tappable-subhint scroll-reveal delay-2">
+            <span class="hint-sparkle">✨</span> Tap our names to shower blessings
+          </div>
+
+          <!-- Key Event Summary Plaque -->
+          <div class="event-summary-tablet scroll-reveal delay-3">
+            <div class="summary-line primary-date">
+              <span class="summary-icon">🗓️</span>
+              <span class="summary-text">THURSDAY, 14TH JANUARY 2027</span>
+            </div>
+            <div class="summary-line primary-time">
+              <span class="summary-icon">⏰</span>
+              <span class="summary-text">11:00 AM IST • NIKAH CEREMONY</span>
+            </div>
+            <div class="summary-line primary-venue">
+              <span class="summary-icon">📍</span>
+              <span class="summary-text">MERUZILA CONVENTION CENTER, ELETTIL</span>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="hero-cta-group scroll-reveal delay-4">
+            <a href="#sectionVenue" class="btn-royal-primary">
+              <span>View Venue &amp; Route</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#sectionCalendar" class="btn-royal-secondary">
+              <span>Save Date to Calendar</span>
+              <span class="btn-icon">📅</span>
+            </a>
+          </div>
+
+        </div> <!-- End hero-proclamation -->
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 2: SACRED COVENANT & QURANIC BLESSING            -->
+      <!-- ======================================================== -->
+      <section class="section-sacred-covenant">
+        <div class="sacred-parchment-tablet scroll-reveal">
+          
+          <!-- Islamic Arch Crown -->
+          <div class="parchment-arch-crown">
+            <div class="crown-filigree-flourish">❖ ✦ ❖</div>
+          </div>
+
+          <!-- Ornate Gold Corner Cartouches -->
+          <div class="cartouche cartouche-tl">❧</div>
+          <div class="cartouche cartouche-tr">❧</div>
+          <div class="cartouche cartouche-bl">❧</div>
+          <div class="cartouche cartouche-br">❧</div>
+
+          <div class="parchment-inner-border">
+            
+            <!-- Radiance Bismillah Calligraphy -->
+            <div class="bismillah-halo-frame">
+              <div class="bismillah-radiant-glow"></div>
+              <img src="assets/bismi.png" alt="Bismillah ir-Rahman ir-Rahim" class="bismi-artwork-img">
+            </div>
+
+            <p class="bismillah-translation-text">
+              “In the name of Allah, The Most Beneficent, The Most Merciful”
+            </p>
+
+            <!-- Manuscript Quranic Quote Box -->
+            <div class="quranic-manuscript-box">
+              <div class="manuscript-filigree-top">✦ ❖ ✦</div>
+              <p class="quranic-verse-arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+              <p class="quranic-verse-english">
+                “And He has put love and mercy between your hearts.”
+              </p>
+              <span class="quranic-surah-tag">— SURAH AR-RUM (30:21) —</span>
+            </div>
+
+            <!-- Sacred Marriage Dua -->
+            <div class="marriage-dua-container">
+              <p class="marriage-dua-prose">
+                May Allah bless this sacred union, shower His divine grace, and grant them endless harmony, peace, and eternal joy in this life and the hereafter.
+              </p>
+              <div class="aameen-seal-badge" id="aameenBadge" title="Tap to say Aameen">
+                <span class="aameen-sparkle">✦</span>
+                <span class="aameen-word">Aameen</span>
+                <span class="aameen-sparkle">✦</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 3: THE TWO FAMILIES & LINEAGE HERALDRY           -->
+      <!-- ======================================================== -->
+      <section class="section-lineage">
+        
+        <div class="section-title-wrapper scroll-reveal">
+          <span class="sub-lead-tag">HONORED LINEAGE</span>
+          <h2 class="section-imperial-title">The Union of Two Families</h2>
+          <div class="title-filigree-bar">✦ ❖ ✦</div>
+          <p class="family-invitation-message">
+            With hearts full of gratitude to the Almighty, we cordially request the honor of your prayers, company, and graceful presence to bless the auspicious wedding of our beloved children:
+          </p>
+        </div>
+
+        <!-- The Two Family Heraldic Tablets -->
+        <div class="lineage-tablets-grid">
+          
+          <!-- Groom Family Tablet -->
+          <div class="lineage-tablet groom-tablet scroll-reveal">
+            <div class="tablet-heraldic-header">
+              <span class="heraldic-icon">👑</span>
+              <span class="role-designation">THE GROOM</span>
+            </div>
+            <h3 class="person-name gold-foil-text">Irfan Hameed</h3>
+            <div class="heraldic-separator"></div>
+            <div class="parents-lineage-block">
+              <span class="lineage-label">Beloved Son of</span>
+              <h4 class="parent-name">Mr. Shahul Hameed</h4>
+              <span class="parents-amp">&amp;</span>
+              <h4 class="parent-name">Mrs. Asya Hameed</h4>
+            </div>
+          </div>
+
+          <!-- Interlocking Infinity Bond Seal -->
+          <div class="lineage-central-bond scroll-reveal">
+            <div class="bond-ring-left"></div>
+            <div class="bond-center-jewel">💍</div>
+            <div class="bond-ring-right"></div>
+          </div>
+
+          <!-- Bride Family Tablet -->
+          <div class="lineage-tablet bride-tablet scroll-reveal">
+            <div class="tablet-heraldic-header">
+              <span class="heraldic-icon">✨</span>
+              <span class="role-designation">THE BRIDE</span>
+            </div>
+            <h3 class="person-name gold-foil-text">Fathima Finu M K</h3>
+            <div class="heraldic-separator"></div>
+            <div class="parents-lineage-block">
+              <span class="lineage-label">Beloved Daughter of</span>
+              <h4 class="parent-name">Mr. Ashraf M K</h4>
+              <span class="parents-amp">&amp;</span>
+              <h4 class="parent-name">Mrs. Hajara M K</h4>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 4: EDITORIAL PORTRAIT GALLERY                     -->
+      <!-- ======================================================== -->
+      <section class="section-gallery">
+        
+        <div class="section-title-wrapper scroll-reveal">
+          <span class="sub-lead-tag">MEMORABLE PORTRAITS</span>
+          <h2 class="section-imperial-title">Moments of Grace</h2>
+          <div class="title-filigree-bar">✦ ❖ ✦</div>
+          <p class="section-subtitle-prose">Celebrating companionship and devotion</p>
+        </div>
+
+        <div class="editorial-gallery-grid">
+          
+          <!-- Portrait 1: Groom Irfan -->
+          <div class="gallery-card scroll-reveal">
+            <div class="gallery-arch-frame">
+              <img src="assets/cp1.png" alt="Groom Irfan Hameed" class="gallery-img">
+              <div class="gallery-overlay-shimmer"></div>
+            </div>
+            <div class="gallery-caption">
+              <span class="cap-role">THE GROOM</span>
+              <h4 class="cap-name">Irfan Hameed</h4>
+            </div>
+          </div>
+
+          <!-- Portrait 2: Grand Couple -->
+          <div class="gallery-card featured-portrait scroll-reveal delay-1">
+            <div class="gallery-arch-frame grand-frame">
+              <img src="assets/couple.png" alt="Irfan &amp; Finu Together" class="gallery-img">
+              <div class="gallery-overlay-shimmer"></div>
+              <div class="portrait-medallion-badge">✦ I &amp; F ✦</div>
+            </div>
+            <div class="gallery-caption">
+              <span class="cap-role">UNITED IN DESTINY</span>
+              <h4 class="cap-name">Irfan &amp; Finu</h4>
+            </div>
+          </div>
+
+          <!-- Portrait 3: Bride Finu -->
+          <div class="gallery-card scroll-reveal delay-2">
+            <div class="gallery-arch-frame">
+              <img src="assets/cp2.png" alt="Bride Fathima Finu M K" class="gallery-img">
+              <div class="gallery-overlay-shimmer"></div>
+            </div>
+            <div class="gallery-caption">
+              <span class="cap-role">THE BRIDE</span>
+              <h4 class="cap-name">Fathima Finu M K</h4>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 6: ROYAL CALENDAR TABLET & SAVE THE DATE          -->
+      <!-- ======================================================== -->
+      <section class="section-calendar" id="sectionCalendar">
+        
+        <div class="section-title-wrapper scroll-reveal">
+          <span class="sub-lead-tag">MARK YOUR CALENDAR</span>
+          <h2 class="section-imperial-title">Save The Sacred Date</h2>
+          <div class="title-filigree-bar">✦ ❖ ✦</div>
+          <p class="section-subtitle-prose">We eagerly anticipate your prayers and joyful presence</p>
+        </div>
+
+        <div class="calendar-monument-tablet scroll-reveal">
+          <div class="tablet-gold-border">
+            
+            <div class="cal-monument-header">
+              <div class="cal-islamic-badge">
+                <span class="cal-crescent">🕌</span>
+                <span class="cal-month-name">JANUARY 2027</span>
+                <span class="cal-star-glyph">★</span>
+              </div>
+              <div class="cal-season-label">WEDDING &amp; NIKAH CEREMONY</div>
+            </div>
+
+            <!-- Weekday Columns -->
+            <div class="cal-weekdays-row">
+              <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+            </div>
+
+            <!-- Days Grid -->
+            <div class="cal-days-matrix">
+              <span class="cal-day-cell muted">10</span>
+              <span class="cal-day-cell muted">11</span>
+              <span class="cal-day-cell muted">12</span>
+              <span class="cal-day-cell muted">13</span>
+              
+              <!-- Highlighted Wedding Day -->
+              <div class="cal-day-cell active-wedding-day" title="Thursday, January 14, 2027">
+                <div class="active-sunburst-ring"></div>
+                <div class="active-gem-wreath"></div>
+                <span class="active-day-digit">14</span>
+                <span class="active-nikah-badge">NIKAH</span>
+              </div>
+
+              <span class="cal-day-cell muted">15</span>
+              <span class="cal-day-cell muted">16</span>
+            </div>
+
+            <div class="cal-event-clarification">
+              <span class="clarification-dot">✦</span>
+              <span>Thursday, 14th January 2027 • 11:00 AM IST</span>
+              <span class="clarification-dot">✦</span>
+            </div>
+
+            <!-- 1-Click Calendar Actions -->
+            <div class="cal-actions-cluster">
+              <button id="addToGoogleCalBtn" class="btn-cal-monument primary-cal">
+                <span class="btn-cal-icon">📅</span>
+                <span>Add to Google Calendar</span>
+              </button>
+              <button id="downloadIcsBtn" class="btn-cal-monument secondary-cal">
+                <span class="btn-cal-icon">🍏</span>
+                <span>Apple / Outlook (.ics)</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 7: THE SACRED CHRONOMETER (COUNTDOWN TO NIKAH)   -->
+      <!-- ======================================================== -->
+      <section class="section-countdown">
+        
+        <div class="section-title-wrapper scroll-reveal">
+          <span class="sub-lead-tag">AWAITING DESTINY</span>
+          <h2 class="section-imperial-title">Countdown to the Sacred Hour</h2>
+          <div class="title-filigree-bar">✦ ❖ ✦</div>
+          <p class="section-subtitle-prose">Every passing moment brings us nearer to forever</p>
+        </div>
+
+        <div class="chronometer-grid scroll-reveal">
+          
+          <!-- Days Dial -->
+          <div class="chronometer-dial">
+            <div class="dial-octagonal-bezel"></div>
+            <div class="dial-inner-plate">
+              <span id="cdDays" class="dial-digit gold-foil-text">00</span>
+              <span class="dial-label">DAYS</span>
+            </div>
+            <div class="dial-glow"></div>
+          </div>
+
+          <div class="dial-colon">❖</div>
+
+          <!-- Hours Dial -->
+          <div class="chronometer-dial">
+            <div class="dial-octagonal-bezel"></div>
+            <div class="dial-inner-plate">
+              <span id="cdHours" class="dial-digit gold-foil-text">00</span>
+              <span class="dial-label">HOURS</span>
+            </div>
+            <div class="dial-glow"></div>
+          </div>
+
+          <div class="dial-colon">❖</div>
+
+          <!-- Minutes Dial -->
+          <div class="chronometer-dial">
+            <div class="dial-octagonal-bezel"></div>
+            <div class="dial-inner-plate">
+              <span id="cdMinutes" class="dial-digit gold-foil-text">00</span>
+              <span class="dial-label">MINUTES</span>
+            </div>
+            <div class="dial-glow"></div>
+          </div>
+
+          <div class="dial-colon">❖</div>
+
+          <!-- Seconds Dial -->
+          <div class="chronometer-dial">
+            <div class="dial-octagonal-bezel"></div>
+            <div class="dial-inner-plate">
+              <span id="cdSeconds" class="dial-digit gold-foil-text">00</span>
+              <span class="dial-label">SECONDS</span>
+            </div>
+            <div class="dial-glow"></div>
+          </div>
+
+        </div>
+
+        <div class="chronometer-target-status scroll-reveal">
+          <span class="pulse-beacon"></span>
+          <span>Nikah Time: Thursday, January 14, 2027 at 11:00 AM IST</span>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 8: VENUE LOCATION & NAVIGATION PASS               -->
+      <!-- ======================================================== -->
+      <section class="section-venue" id="sectionVenue">
+        
+        <div class="section-title-wrapper scroll-reveal">
+          <span class="sub-lead-tag">CEREMONIAL VENUE</span>
+          <h2 class="section-imperial-title">Location &amp; Directions</h2>
+          <div class="title-filigree-bar">✦ ❖ ✦</div>
+          <p class="section-subtitle-prose">Join us in celebrating this joyous milestone</p>
+        </div>
+
+        <div class="venue-imperial-pass scroll-reveal">
+          <div class="pass-gold-border">
+            
+            <div class="pass-header">
+              <div class="pass-crest-circle">
+                <span>🕌</span>
+              </div>
+              <div class="pass-header-info">
+                <span class="pass-micro-tag">OFFICIAL WEDDING CONVENTION VENUE</span>
+                <h3 class="pass-venue-name gold-foil-text">Meruzila Convention Center</h3>
+                <p class="pass-venue-locality">Elettil, Kozhikode, Kerala</p>
+              </div>
+            </div>
+
+            <!-- Venue Specifications Grid -->
+            <div class="venue-specs-matrix">
+              <div class="spec-cell">
+                <span class="spec-tag">DATE</span>
+                <span class="spec-value">Thursday, 14 Jan 2027</span>
+              </div>
+              <div class="spec-cell highlight-cell">
+                <span class="spec-tag">NIKAH TIME</span>
+                <span class="spec-value gold-accent">11:00 AM IST</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-tag">CEREMONY</span>
+                <span class="spec-value">Nikah &amp; Feast</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-tag">DRESS CODE</span>
+                <span class="spec-value">Traditional Elegance</span>
+              </div>
+            </div>
+
+            <!-- Direction Actions -->
+            <div class="pass-actions-container">
+              <a 
+                id="getDirectionsGoogle"
+                href="https://maps.app.goo.gl/tbWUosv6XJXqzPud8?g_st=ic" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn-directions-google"
+              >
+                <span class="btn-dir-icon">📍</span>
+                <span>Open in Google Maps</span>
+                <span class="btn-external-arrow">↗</span>
+              </a>
+
+              <div class="secondary-actions-stack">
+                <button id="copyAddressBtn" class="btn-venue-action-outline">
+                  <span class="btn-action-icon">📋</span>
+                  <span id="copyBtnText">Copy Address</span>
+                </button>
+                <a 
+                  href="https://maps.apple.com/?q=Meruzila+Convention+Center+Elettil" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="btn-venue-action-outline"
+                >
+                  <span class="btn-action-icon">🗺️</span>
+                  <span>Apple Maps</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 9: FAMILY BLESSINGS & PROCLAMATION OF GRATITUDE  -->
+      <!-- ======================================================== -->
+      <section class="section-gratitude">
+        
+        <div class="gratitude-parchment-tablet scroll-reveal">
+          <div class="tablet-gold-border">
+            
+            <!-- Imperial Monogram Wreath Crest -->
+            <div class="gratitude-crest-assembly">
+              <div class="crest-gold-wreath"></div>
+              <div class="crest-monogram-letters">
+                <span class="c-letter">I</span>
+                <span class="c-symbol">❖</span>
+                <span class="c-letter">F</span>
+              </div>
+            </div>
+
+            <p class="gratitude-benediction">
+              “MAY ALLAH BLESS THIS SACRED UNION AND SHOWER HIS COUNTLESS BLESSINGS UPON THE LOVELY COUPLE.”
+            </p>
+
+            <div class="gratitude-divider">✦ ❖ ✦</div>
+
+            <p class="gratitude-family-names">
+              With Best Compliments &amp; Heartfelt Prayers from<br>
+              <strong>All Family Members &amp; Relatives</strong>
+            </p>
+
+            <div class="gratitude-botanical-finial">❧ ✦ ❧</div>
+
+          </div>
+        </div>
+
+        <!-- Footer Colophon -->
+        <footer class="app-colophon scroll-reveal">
+          <p class="colophon-blessing">Crafted with devotion for <strong>Irfan &amp; Finu</strong></p>
+          <p class="colophon-edition">Bespoke Studio Edition • January 14, 2027</p>
+        </footer>
+
+      </section>
+
+    </main>
+  </div> <!-- End mainWebsite -->
+
+
+  <!-- ============================================================ -->
+  <!-- 3. FLOATING QUICK ACTIONS & AUDIO CONTROLLER                 -->
+  <!-- ============================================================ -->
+  
+  <!-- Floating Vinyl Music Player -->
+  <div class="floating-music-bar">
+    <button id="musicToggleBtn" class="music-toggle-btn" title="Play / Pause Wedding Melody">
+      <div class="vinyl-disc" id="vinylDisc">
+        <div class="vinyl-grooves"></div>
+        <div class="vinyl-center-jewel"></div>
+      </div>
+      <div class="equalizer-spectrum" id="equalizerSpectrum">
+        <span class="eq-bar bar-1"></span>
+        <span class="eq-bar bar-2"></span>
+        <span class="eq-bar bar-3"></span>
+        <span class="eq-bar bar-4"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Floating WhatsApp Share Button -->
+  <div class="floating-share-bar">
+    <button id="whatsappShareBtn" class="share-float-btn" title="Share Invitation via WhatsApp">
+      <svg viewBox="0 0 24 24" class="share-svg-icon" fill="currentColor">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.78 14.15c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.12.11-3.23-.76-2.54-1.05-4.17-3.64-4.3-3.81-.13-.17-1.04-1.38-1.04-2.63 0-1.25.65-1.87.88-2.12.23-.25.5-.32.67-.32.17 0 .34 0 .49.01.16.01.37-.06.58.44.21.51.73 1.78.79 1.91.06.13.1.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.06.15-.17.65-.76.82-1.02.17-.26.34-.21.58-.13.24.08 1.51.71 1.77.84.26.13.43.2.49.31.06.11.06.66-.18 1.34z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- General Toast Notification -->
+  <div id="toastNotification" class="toast-notification">Venue address copied to clipboard! 📍</div>
+
+  <!-- Main Interactive JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

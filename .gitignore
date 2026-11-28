@@ -1,0 +1,6 @@
+# Unused reference assets kept local only
+assets/car.png
+assets/openvd.mp4
+assets/prv.png
+.DS_Store
+Thumbs.db
